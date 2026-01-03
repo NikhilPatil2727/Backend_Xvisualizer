@@ -37,6 +37,11 @@ export const register = async (req, res) => {
             message: "Register Successfully"
         });
     } catch (err) {
+       if (err.code === 11000) {
+            return res.status(400).json({
+                error: "This email is already registered"
+            });
+        }
         res.status(400).send("Error: " + err);
     }
 };
